@@ -1,7 +1,7 @@
-// WORD FORGE: deterministic randomness. A small seeded generator (mulberry32)
-// and a seeded shuffle, so the same seed always deals the same rounds in the
-// same order. No Math.random anywhere in the game: a playthrough can be
-// replayed exactly, and the screenshot scenes are the same every run.
+// SPELLFALL: deterministic randomness. A small seeded generator (mulberry32)
+// and a seeded shuffle, so the same seed always deals the same game.
+// No Math.random anywhere in the game: a screenshot scene can be replayed
+// exactly, and a live game takes its seed from the clock at START.
 
 export function mulberry32(seed) {
   let state = seed >>> 0;
@@ -27,5 +27,5 @@ export function seededShuffle(list, seed) {
   return out;
 }
 
-/** The seed every game and every screenshot scene shares. */
-export const GAME_SEED = 20261202;
+/** The seed every screenshot scene shares. */
+export const GAME_SEED = 20261205;
